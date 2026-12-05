@@ -2,6 +2,21 @@
 
 Givaudan AI Innovation Challenge 2026, thème 3 (groupe 17).
 
+> **Copie personnelle (fork) d'un projet d'équipe.** Original :
+> [MYCHA-Hetic-Hackathon-Givaudan-2026/trend-radar](https://github.com/MYCHA-Hetic-Hackathon-Givaudan-2026/trend-radar).
+> Chaque commit garde son auteur. Les textes copiés des réseaux sociaux
+> (`food-trend-watch/data/processed/normalized_data.json`) ne sont pas repris ici.
+>
+> **Ma contribution**
+> - **Partie 1, `food-trend-watch/`** : collecte TikTok, Instagram, X (Apify, budget mensuel plafonné)
+>   et presse (RSS) ; nettoyage RGPD (aucun pseudo) ; détection par LLM (Groq) en lots, avec
+>   vérification Python (règle des 2 sources, preuves recalculées, contre-check Wikipédia) ; filtres
+>   « nouveauté », marques et saisonnier ; mots-clés au format de Forecastro.
+> - **Cycle du lundi** : `main.py --weekly` et `lundi.py` (envoi des mots à `POST /cycle/lundi`,
+>   simulation par défaut), gestion des pannes du LLM sans perte de données, tests hors ligne.
+> - **Briefs métier, `forecastro/briefs/`** : `POST /brief` pour Managers, Commerciaux et Équipes
+>   créatives ; texte rédigé par LLM à partir de la base, chaque nombre vérifié avant publication.
+
 1. **Repérer** (`food-trend-watch/`) : les mots nouveaux vus sur les réseaux et dans la presse.
 2. **Prédire** (`forecastro/`) : **buzz** (il retombe) ou **tendance** (il dure) ? Modèle MiniRocket +
    Ridge, sur la courbe Google Trends seule.
